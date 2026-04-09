@@ -1,0 +1,530 @@
+# Ejercicio 1
+
+while True: 
+    nombre = input ("Ingrese su nombre: ")
+    if nombre.isalpha():
+        break
+    else:
+        print ("El nombre solo debe contener letras.")
+
+while True:
+    cantidad = input ("Ingrese la cantidad de productos: ")
+    if cantidad.isdigit() and int(cantidad) >= 0:
+        cantidad = int(cantidad)
+        break
+    else:
+        print("Ingrese un número válido(número entero positivo): ")
+total= 0
+con_descuento = 0
+sin_descuento = 0
+        
+for i in range (1, cantidad + 1):
+    print (f"\nProducto {i}")
+    
+    while True:
+        precio = input ("Ingrese el precio del producto(Solo números enteros): ")
+        if precio.isdigit() and int(precio) > 0:
+            precio_producto = int(precio)
+            break
+        else:
+            print("Ingrese un número mayor a cero")
+    
+    while True:
+        descuento = input ("Tiene descuento? (S/N): " ).lower()
+        if descuento in ["s", "n"]:
+           break
+        else:
+            print ("Responda solo con S/N")
+            
+    if descuento == "s":
+        precio_final = precio_producto * 0.9
+        con_descuento += 1
+    else:
+        precio_final = precio_producto
+        sin_descuento += 1
+            
+    total += precio_final
+    promedio = precio_final / (con_descuento + sin_descuento)
+        
+    
+print(f"Total a pagar: {total}")
+print(f"Total descuento {con_descuento}")
+print (f"Total sin descuento {sin_descuento}")
+print (f"Promedio por producto {promedio}")
+
+        
+        
+     
+# Ejercicio 2
+
+usuario_correcto = "alumno"
+clave_correcta = "python123"
+
+acceso_concedido = False
+
+for intento in range (1,4):
+    print(f"\nIntento {intento}/3")
+    usuario = input ("usuario: ").lower()
+    clave = input("clave: ")
+    
+    if usuario == usuario_correcto and clave == clave_correcta:
+        print("Acceso concedido")
+        acceso_concedido = True
+        break
+    
+    else: 
+        print ("Credenciales inválidas, intentalo nuevamente")
+
+if not acceso_concedido:
+    print ("\nHas agotado todos los intentos. Cuenta bloqueada. ")
+    
+else:
+    opcion = ""
+    while opcion != "4":
+        print ("\nMenú del Campus")
+        print ("1- Ver estado de inscripción")
+        print ("2- Cambiar clave")
+        print ("3- Mensaje motivacional")
+        print ("4- Salir")
+        
+        opcion = input ("opción: ") 
+        
+        if not opcion.isdigit():
+            print ("Ingrese una opción válida.")
+            continue
+        
+        opcion_num = int(opcion)
+        
+        
+        if opcion_num < 1 or opcion_num > 4:
+            print ("Ingrese una opción válida.")
+            continue
+        
+        if opcion_num == 1:
+            print ("Estado: Inscripto")
+            
+        elif opcion_num == 2:
+            nueva_clave = input("Ingrese su nueva clave. Debe tener al menos 6 caracteres: ")
+            confirmacion = input ("Ingrese su clave nuevamente: ")
+            
+            if len(nueva_clave) < 6:
+                print ("Error: la clave debve tener al menos 6 caracteres.")
+                
+            elif nueva_clave != confirmacion:
+                print ("Las claves no coinciden.")
+            
+            else: 
+                print ("Clave cambiada exitosamente.")
+                
+                
+        elif opcion_num == 3:
+            print ("La práctica hace al maestro")
+        
+        elif opcion_num == 4:
+            ("Has salido del sistema.")
+                
+         
+                
+    
+# Ejercicio 3
+
+l1 = ""
+l2 = ""
+l3 = ""
+l4 = ""
+m1 = ""
+m2 = ""
+m3 = ""
+
+
+
+while True: 
+    operador = input("Ingrese su nombre: ")
+    if operador.isalpha():
+        break 
+    else:
+        print ("Error: El nombre debe contener solo letras.")
+
+print (f"Bienvenido/a {operador} al sistema de turnos")
+
+opcion = ""
+while opcion != "5":
+    print (f"\n Elija una opción")
+    print ("1- Reservar Turno")
+    print ("2- Cancelar Turno")
+    print ("3- Ver agenda del día")
+    print ("4- Ver resumen general")
+    print ("5- Cerrar sistema")
+    
+    opcion = input ("opción: ") 
+        
+    if not opcion.isdigit():
+            print ("Ingrese una opción válida.")
+            continue
+        
+    opcion_num = int(opcion)
+    
+    if opcion_num < 1 or opcion_num > 6:
+            print ("Ingrese una opción válida.")
+            continue
+        
+    if opcion_num == 1:
+            print ("Reservar Turno")
+    
+            while  True:
+                dia = input("Elegir Lunes o Martes (L/M): ").lower()
+                if dia in ["l","m"]:
+                    break
+                else:
+                    print ("Día inválido")
+            while True:        
+                    paciente = input("Nombre del paciente: ")
+                    if not paciente.isalpha():
+                        print("Nombre Inválido:")
+                    else:
+                        break
+            
+            if(paciente == l1 or paciente == l2 or paciente ==l3 or paciente ==l4 or paciente ==m1 or paciente ==m2 or paciente == m3):
+                print ("El paciente ya tiene su turno")
+            else:
+                if dia == "l":
+                    if l1 == "":
+                        l1 = paciente
+                        print ("Turno asignado: Lunes 8:00")
+                    elif l2 == "":
+                        l2 = paciente
+                        print ("Turno asignado: Lunes 8:20")
+                    elif l3 == "":
+                        l3 = paciente
+                        print ("Turno asignado: Lunes 8:40")
+                    elif l4 == "":
+                        l4 = paciente
+                        print ("Turno asignado: Lunes 9:00")
+                    else:
+                        print ("No hay turno disponibles para el lunes") 
+                
+                elif dia == "m":
+                    if m1 == "":
+                        m1 = paciente
+                        print ("Turno asignado: martes 8:00")
+                    elif m2 == "":
+                        m2 = paciente
+                        print ("Turno asignado: martes 8:20")
+                    elif m3 == "":
+                        m3 = paciente
+                        print ("Turno asignado: Martes 8:40")
+                    else:
+                        print ("No hay turnos disponibles para el martes")                       
+     
+    elif opcion_num == 2:
+        print ("Cancelar Turno")
+
+        while  True:
+                dia = input("Elegir Lunes o Martes (L/M): ").lower()
+                if dia in ["l","m"]:
+                    break
+                else:
+                    print ("Día inválido")
+        while True:        
+                paciente = input("Nombre del paciente: ")
+                if not paciente.isalpha():
+                    print("Nombre Inválido:")
+                else:
+                    break  
+        
+        encontrado = False            
+            
+        if dia == "l":
+            if paciente == l1:
+                l1 = ""
+                encontrado = True
+            elif paciente == l2:
+                l2 = ""
+                encontrado = True
+            elif paciente == l3:
+                l3 = ""
+                encontrado = True
+            elif paciente == l4:
+                l4 = ""
+                encontrado = True
+            else:
+                    print ("Paciente no encontrado")
+                
+        elif dia == "m":
+            if paciente == m1:
+                m1 = ""
+                encontrado = True
+            elif paciente == m2:
+                m2 = ""
+                encontrado = True
+            elif paciente == m3:
+                m3 = ""
+                encontrado = True
+               
+        if encontrado:
+            print ("Turno cancelado correctamente")
+        else:
+            print ("Paciente no encontrado")    
+                    
+    elif opcion_num == 3:
+        print("Ver agenda del día")
+
+    while True:
+        dia = input("Elegir Lunes o Martes (L/M): ").lower()
+        if dia in ["l", "m"]:
+            break
+        else:
+            print("Día inválido")
+
+    if dia == "l":
+        print("\nAgenda Lunes:")
+        print("1- 8:00:", l1 if l1 != "" else "(libre)")
+        print("2- 8:20:", l2 if l2 != "" else "(libre)")
+        print("3- 8:40:", l3 if l3 != "" else "(libre)")
+        print("4- 9:00:", l4 if l4 != "" else "(libre)")
+
+    elif dia == "m":
+        print("\nAgenda Martes:")
+        print("1- 8:00:", m1 if m1 != "" else "(libre)")
+        print("2- 8:20:", m2 if m2 != "" else "(libre)")
+        print("3- 8:40:", m3 if m3 != "" else "(libre)")            
+                     
+                                         
+    elif opcion_num == 4:
+         print("Resumen general")
+
+   
+    ocupados_l = 0
+    if l1 != "":
+        ocupados_l += 1
+    if l2 != "":
+        ocupados_l += 1
+    if l3 != "":
+        ocupados_l += 1
+    if l4 != "":
+        ocupados_l += 1
+
+   
+    ocupados_m = 0
+    if m1 != "":
+        ocupados_m += 1
+    if m2 != "":
+        ocupados_m += 1
+    if m3 != "":
+        ocupados_m += 1
+
+    libres_l = 4 - ocupados_l
+    libres_m = 3 - ocupados_m
+
+    print(f"Lunes: {ocupados_l} ocupados / {libres_l} libres")
+    print(f"Martes: {ocupados_m} ocupados / {libres_m} libres")
+
+   
+    if ocupados_l > ocupados_m:
+        print("Día con más turnos: Lunes")
+    elif ocupados_m > ocupados_l:
+        print("Día con más turnos: Martes")
+    else:
+        print("Empate: ambos días tienen la misma cantidad de turnos")                             
+            
+            
+   
+    
+    
+#Ejercicio 4
+
+energia = 100
+tiempo = 12
+cerraduras_abiertas = 0
+alarma = False
+
+codigo_parcial = ""
+forzar_seguidas = 0
+
+while True:
+    agente = input("Ingrese su nombre: ")
+    if agente.isalpha():
+        break
+    else:
+        print ("El nombre sólo debe contener letras")
+        
+print (" Instrucciones del juego: Si se abren 3 cerraduras: Victoria - Si se queda sin energía o sin tiempo: Derrota - Si suena la alarma: Derrota por bloqueo")
+       
+
+ 
+while True:   
+    
+     if cerraduras_abiertas >= 3:
+        print ("Victoria!! - Ha abierto las tres cerraduras")
+        break
+    
+     if energia <= 0 and tiempo <= 0:
+        print ("Ha sido derrotado")
+        break
+         
+     if alarma and tiempo <= 3 and cerraduras_abiertas < 3:
+        print("Derrota por bloqueo del sistema")
+        break
+
+       
+        
+     opcion = input ("1-Forzar cerradura\n 2-Hackear Panel\n 3- Descansar\n Elija una jugada: ")
+     if opcion.isdigit():
+        
+        opcion_jugada = int (opcion)
+        
+        if opcion_jugada < 1 or opcion_jugada > 3:
+            print ("Ingrese una opcion válida: ")
+            continue
+        
+        #Forzar Cerradura
+        
+        if opcion_jugada == 1:
+           forzar_seguidas += 1
+                    
+           if forzar_seguidas == 3:
+                alarma = True
+                print("Alarma activada por forzar demasiado seguido")
+           else:
+              
+                if energia < 40:
+                    opcion1 = input("Riesgo! Elegí número 1-3: ")
+                    if opcion1.isdigit():
+                        opcion1 = int(opcion1)
+                        if opcion1 == 3:
+                            alarma = True
+                            print("Se activo la alarma")
+                        else:
+                            if not alarma:
+                                cerraduras_abiertas += 1
+                                print("Se abrio una cerradura")
+                else:
+                    if not alarma:
+                        cerraduras_abiertas += 1
+                        print("Se abrio una cerradura")
+            
+           energia -= 20
+           tiempo -= 2
+  
+         # Hackear Panel
+            
+        elif opcion_jugada == 2:
+            forzar_seguidas = 0
+            
+            energia -= 10
+            tiempo -= 3
+            
+            for i in range(4):
+                print(f"Hackeando... paso {i+1}")
+                codigo_parcial += "A"
+
+            print(f"Código parcial: {codigo_parcial}")
+            
+            if len(codigo_parcial) >= 8 and cerraduras_abiertas < 3:
+                cerraduras_abiertas += 1
+                print("Se abrió una cerradura")
+        
+        # Descanso 
+        elif opcion_jugada == 3:
+             forzar_seguidas = 0
+             
+             energia += 15
+             if energia > 100:
+                energia = 100
+             
+             tiempo -= 1
+             
+             if alarma:
+                energia -= 10
+        
+        print (f"Energia {energia}\n Tiempo {tiempo}\n Cerraduras abiertas {cerraduras_abiertas}")
+        
+     
+     else: 
+            print ("Elija una opcion válida")
+    
+    
+
+# Ejercicio 5
+
+print("=== LA ARENA DEL GLADIADOR ===")
+
+
+while True:
+    jugador1 = input("Ingrese su nombre: ")
+    if jugador1.isalpha():
+        print(f"Bienvenido/a {jugador1} al juego")
+        break
+    else:
+        print("Error: Solo se permiten letras")
+
+punto_jugador1 = 100
+enemigo = 100
+vida = 3  # pociones
+Ataque_pesado = 15
+danio_base = 12
+turno_jugador = True
+
+print("=== INICIO DEL COMBATE ===")
+
+
+while punto_jugador1 > 0 and enemigo > 0:
+    
+    print(f"\n{jugador1} (HP: {punto_jugador1}) vs Enemigo (HP: {enemigo}) | Pociones: {vida}")
+    
+  
+    while True:
+        print("Elige acción:")
+        print("1. Ataque Pesado")
+        print("2. Ráfaga Veloz")
+        print("3. Curar")
+        
+        opcion = input("Opción: ")
+        
+        if opcion.isdigit():
+            opcion = int(opcion)
+            if opcion in [1,2,3]:
+                break
+            else:
+                print("Error: opción inválida")
+        else:
+            print("Error: Ingrese un número válido")
+    
+    
+    if opcion == 1:
+        
+        if enemigo < 20:
+            danio = Ataque_pesado * 1.5
+            print("¡Golpe crítico!")
+        else:
+            danio = Ataque_pesado
+        
+        enemigo -= danio
+        print(f"¡Atacaste al enemigo por {danio} de daño!")
+    
+    elif opcion == 2:
+        
+        print(">> ¡Inicias una ráfaga de golpes!")
+        for i in range(3):
+            enemigo -= 5
+            print("> Golpe conectado por 5 de daño")
+    
+    elif opcion == 3:
+     
+        if vida > 0:
+            punto_jugador1 += 30
+            vida -= 1
+            print("Te curaste 30 puntos")
+        else:
+            print("¡No quedan pociones!")
+    
+
+    if enemigo > 0:
+        punto_jugador1 -= danio_base
+        print("¡El enemigo te atacó por 12 puntos de daño!")
+
+
+if punto_jugador1 > 0:
+    print(f"¡VICTORIA! {jugador1} ha ganado la batalla.")
+else:
+    print("DERROTA. Has caído en combate.")
